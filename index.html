@@ -7,60 +7,47 @@
   <meta name="description" content="Portfolio and resume of Ranvir S Wadhawan — Computer Engineering student. Projects, skills, contact." />
   <style>
     :root{
-      --bg:#0f1724; /* deep navy */
-      --card:#0b1220;
-      --muted:#9aa4b2;
-      --accent:#7c3aed;
-      --glass: rgba(255,255,255,0.04);
+      --bg:#0e1117;
+      --card:#161b22;
+      --muted:#8b949e;
+      --accent:#58a6ff;
       --max-width: 1000px;
       --radius: 14px;
       color-scheme: dark;
     }
     *{box-sizing:border-box}
-    html,body{height:100%;margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:linear-gradient(180deg,var(--bg),#071026 60%); color:#e6eef6; -webkit-font-smoothing:antialiased;}
-    a{color:inherit}
-    .container{max-width:var(--max-width);margin:32px auto;padding:24px;display:grid;grid-template-columns:320px 1fr;gap:24px}
+    html,body{height:100%;margin:0;font-family:'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:var(--bg); color:#c9d1d9; -webkit-font-smoothing:antialiased;}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:var(--max-width);margin:40px auto;padding:24px;display:grid;grid-template-columns:320px 1fr;gap:24px}
 
-    /* Sidebar */
-    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:var(--radius);padding:20px;box-shadow:0 6px 30px rgba(2,6,23,0.6);}
-    header .name{font-size:1.6rem;font-weight:700;letter-spacing:0.2px;margin:0}
-    .muted{color:var(--muted);font-size:0.9rem}
-    .contact{margin-top:12px;display:flex;flex-direction:column;gap:6px}
-    .chip{background:var(--glass);padding:8px 10px;border-radius:10px;font-size:0.95rem}
-    .links a{display:inline-block;margin-right:8px;text-decoration:none;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.02)}
+    .card{background:var(--card);border-radius:var(--radius);padding:24px;box-shadow:0 8px 20px rgba(0,0,0,0.5)}
+    header .name{font-size:1.8rem;font-weight:700;letter-spacing:0.3px;margin:0;color:#fff}
+    .muted{color:var(--muted);font-size:0.9rem;line-height:1.5}
+    .contact{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+    .chip{background:rgba(255,255,255,0.05);padding:8px 10px;border-radius:8px;font-size:0.95rem}
+    .links a{display:inline-block;margin-right:8px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,0.05);transition:background 0.2s}
+    .links a:hover{background:rgba(255,255,255,0.1)}
 
-    /* Main */
-    main .section{margin-bottom:18px}
-    h2{margin:0 0 8px 0;font-size:1.05rem;border-left:3px solid var(--accent);padding-left:10px}
-    .summary{font-size:0.97rem;color:var(--muted);line-height:1.6}
+    main .section{margin-bottom:24px}
+    h2{margin:0 0 10px 0;font-size:1.1rem;color:#fff;border-left:3px solid var(--accent);padding-left:10px}
+    .summary{font-size:1rem;color:var(--muted);line-height:1.6}
 
-    /* Skills grid */
     .skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
-    .skill{background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:8px;font-weight:600}
+    .skill{background:rgba(255,255,255,0.05);padding:8px 12px;border-radius:8px;font-weight:600;transition:background 0.2s}
+    .skill:hover{background:rgba(255,255,255,0.1)}
 
-    /* Projects */
-    .project{background:linear-gradient(180deg, rgba(124,58,237,0.06), rgba(255,255,255,0.01));padding:12px;border-radius:10px;margin-bottom:10px}
-    .project h3{margin:0 0 6px 0;font-size:0.98rem}
+    .project{background:rgba(255,255,255,0.03);padding:14px 16px;border-radius:10px;margin-bottom:12px;transition:transform 0.2s, background 0.2s}
+    .project:hover{background:rgba(255,255,255,0.06);transform:translateY(-3px)}
+    .project h3{margin:0 0 6px 0;font-size:1rem;color:#fff}
     .meta{font-size:0.88rem;color:var(--muted)}
 
-    /* Buttons */
-    .row{display:flex;gap:10px;align-items:center}
-    .btn{background:linear-gradient(90deg,var(--accent),#4b1fb8);border:none;color:white;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
-    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px}
+    .btn{background:linear-gradient(90deg,var(--accent),#1f6feb);border:none;color:white;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer;transition:opacity 0.3s}
+    .btn:hover{opacity:0.9}
 
-    /* Responsive */
     @media (max-width:900px){.container{grid-template-columns:1fr;padding:16px} .card{order:2} main{order:1}}
 
-    /* print styles */
-    @media print{
-      body{background:white;color:black}
-      .container{max-width:800px}
-      .card{background:white;box-shadow:none}
-      .btn,.ghost{display:none}
-    }
-
-    /* little decorative footer */
-    footer{opacity:0.8;color:var(--muted);text-align:center;margin-top:18px;font-size:0.9rem}
+    footer{opacity:0.8;color:var(--muted);text-align:center;margin-top:24px;font-size:0.9rem}
   </style>
 </head>
 <body>
@@ -72,10 +59,10 @@
       </header>
 
       <div class="contact" aria-label="contact details">
-        <div class="chip" title="Location">📍 Navi Mumbai, Maharashtra</div>
-        <div class="chip" title="Phone">📞 <a href="tel:+919892052122">9892052122</a></div>
-        <div class="chip" title="Email">✉️ <a href="mailto:ranvirwadhawan2709@gmail.com">ranvirwadhawan2709@gmail.com</a></div>
-        <div class="chip" title="LinkedIn / GitHub" style="display:flex;flex-direction:column">
+        <div class="chip">📍 Navi Mumbai, Maharashtra</div>
+        <div class="chip">📞 <a href="tel:+919892052122">9892052122</a></div>
+        <div class="chip">✉️ <a href="mailto:ranvirwadhawan2709@gmail.com">ranvirwadhawan2709@gmail.com</a></div>
+        <div class="chip" style="display:flex;flex-direction:column">
           <div style="font-weight:600">Online</div>
           <div style="margin-top:6px" class="links">
             <a href="https://www.linkedin.com/in/ranvir-wadhawan-060782329/" target="_blank" rel="noopener">LinkedIn</a>
@@ -84,7 +71,7 @@
         </div>
       </div>
 
-      <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:16px 0">
+      <hr style="border:none;border-top:1px solid rgba(255,255,255,0.08);margin:18px 0">
 
       <section aria-labelledby="skills-heading">
         <h2 id="skills-heading">Technical Skills</h2>
@@ -101,16 +88,15 @@
         </div>
       </section>
 
-      <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:16px 0">
+      <hr style="border:none;border-top:1px solid rgba(255,255,255,0.08);margin:18px 0">
 
       <section aria-labelledby="hobbies-heading">
         <h2 id="hobbies-heading">Hobbies & Interests</h2>
         <div class="muted" style="margin-top:8px">Music composition & singing • Reading • Gym & Fitness</div>
       </section>
 
-      <div style="margin-top:14px;display:flex;gap:10px">
-        <button class="btn" id="printBtn" onclick="window.print()" aria-label="Download or print resume">Save / Print</button>
-        <button class="ghost" onclick="toggleTheme()" id="themeBtn" aria-pressed="false">Toggle Theme</button>
+      <div style="margin-top:18px">
+        <button class="btn" id="printBtn" onclick="window.print()" aria-label="Download or print resume">Download / Print</button>
       </div>
     </aside>
 
@@ -131,7 +117,6 @@
 
       <section class="section" aria-labelledby="projects-heading">
         <h2 id="projects-heading">Projects</h2>
-
         <article class="project" aria-labelledby="proj1">
           <h3 id="proj1">KrishiMitra AI — Farmer Query & Support System</h3>
           <div class="meta">Technologies: AI tools, Python, Web Integration</div>
@@ -145,7 +130,7 @@
         </article>
 
         <article class="project" aria-labelledby="proj3">
-          <h3 id="proj3">College Magazine Publication</h3>
+          <h3 id="proj3">Technical Committee — Computer Engineering Department</h3>
           <div class="meta">Role: Magazine Secretary</div>
           <p class="muted">Led content curation, design, and publication of the college magazine; coordinated contributors and ensured a high-quality layout and timely release.</p>
         </article>
@@ -171,34 +156,9 @@
       </section>
 
       <footer>
-        Crafted with intent • Ranvir S Wadhawan • <span class="muted">Navi Mumbai</span>
+        Ranvir S Wadhawan • <span class="muted">Navi Mumbai</span>
       </footer>
     </main>
   </div>
-
-  <script>
-    // Small JS for theme toggle and keyboard accessibility
-    (function(){
-      const btn = document.getElementById('themeBtn');
-      let dark = true;
-      window.toggleTheme = function(){
-        dark = !dark;
-        document.documentElement.style.setProperty('--bg', dark? '#0f1724' : '#f7f9fc');
-        document.documentElement.style.setProperty('--card', dark? '#0b1220' : '#ffffff');
-        document.documentElement.style.setProperty('--muted', dark? '#9aa4b2' : '#52606b');
-        document.documentElement.style.setProperty('--accent', dark? '#7c3aed' : '#6b46c1');
-        btn.setAttribute('aria-pressed', String(!dark));
-      };
-
-      // Keyboard shortcut: P to print
-      window.addEventListener('keydown', function(e){
-        if(e.key.toLowerCase() === 'p' && (e.ctrlKey || e.metaKey)){
-          e.preventDefault();
-          window.print();
-        }
-      });
-
-    })();
-  </script>
 </body>
 </html>
